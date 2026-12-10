@@ -57,6 +57,8 @@ button{font:inherit;cursor:pointer;border:0;border-radius:12px;min-height:46px;p
 .clip{background:var(--bg);color:var(--plum);border:1px solid var(--line)}
 .status{font-size:12.5px;color:var(--mute);text-align:center;padding:0 12px 6px}
 .status:empty{display:none}
+#tela2:not([hidden]){display:flex;flex-direction:column;flex:1}[hidden]{display:none!important}
+.cfgm{margin:0 18px 14px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);font-size:14px}
 footer{padding:14px 18px 18px;font-size:12px;color:var(--mute);border-top:1px solid var(--line)}
 footer a{color:var(--plum)}
 @media(prefers-reduced-motion:reduce){.dg i{animation:none}}
@@ -79,7 +81,7 @@ footer a{color:var(--plum)}
    </form>
    <p class="aviso"><b>Atenção a golpes:</b> o escritório nunca pede PIX, depósito ou “taxa” para liberar valores de processo. Na dúvida, fale com a Dra. Érika.</p>
   </section>
-  <section id="tela2" hidden style="display:flex;flex-direction:column;flex:1">
+  <section id="tela2" hidden>
    <div class="chat" id="chat" aria-live="polite"></div>
    <p class="status" id="sCh" role="status"></p>
    <form class="bar" id="fMsg"><input type="file" id="fArq" accept="image/*,application/pdf" multiple hidden><button type="button" class="ic clip" id="bArq" aria-label="Enviar foto ou documento"><svg viewBox="0 0 24 24"><path d="M21 12.5l-8.6 8.6a5 5 0 0 1-7.1-7.1l9.2-9.2a3.4 3.4 0 0 1 4.8 4.8l-9.2 9.2a1.7 1.7 0 0 1-2.4-2.4l8.5-8.5"/></svg></button><textarea id="tx" rows="1" maxlength="2000" placeholder="Escreva sua mensagem" aria-label="Mensagem"></textarea><button class="ic pri" id="bEnv" aria-label="Enviar"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
@@ -125,7 +127,7 @@ $('#fIni').onsubmit=async e=>{e.preventDefault();const nome=$('#iNome').value.tr
  catch(err){s.textContent=err.message==='devagar'?'Muitos atendimentos ao mesmo tempo. Tente de novo em alguns minutos.':'Não consegui abrir o atendimento. Verifique a internet e tente de novo.';$('#bIni').disabled=false}};
 $('#fMsg').onsubmit=async e=>{e.preventDefault();const t=$('#tx').value.trim();if(!t)return;$('#tx').value='';$('#tx').style.height='';
  msgs.push({de:'cli',t,ts:Date.now()});n++;esperando=Date.now();desenhar();
- try{await api({acao:'enviar',sid:ses.sid,texto:t});ultimoMov=Date.now();ler()}catch(err){msgs.push({de:'sis',t:'Não consegui enviar. Verifique a internet e tente de novo.'});n--;desenhar()}};
+ try{await api({acao:'enviar',sid:ses.sid,texto:t});ultimoMov=Date.now();ler()}catch(err){esperando=0;msgs.push({de:'sis',t:'Não consegui enviar. Verifique a internet e tente de novo.'});n--;desenhar()}};
 $('#tx').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!matchMedia('(pointer:coarse)').matches){e.preventDefault();$('#fMsg').requestSubmit()}});
 $('#tx').addEventListener('input',e=>{const t=e.target;t.style.height='';t.style.height=Math.min(140,t.scrollHeight)+'px'});
 $('#bArq').onclick=()=>$('#fArq').click();
@@ -138,7 +140,8 @@ $('#fArq').onchange=async e=>{const fs=[...e.target.files];e.target.value='';for
  try{await api({acao:'arquivo',sid:ses.sid,nome:f.name,mime:f.type,b64:await b64(f)});s.textContent='';msgs.push({de:'cli',t:'Enviou o arquivo: '+f.name,ts:Date.now()});n++;esperando=Date.now();desenhar()}
  catch(err){s.textContent='Não consegui enviar '+f0.name+'. Tente de novo.'}}};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ses)ler()});
-if(ses&&ses.sid){abrirChat()}
+if(!PONTE&&!DEMO){estado('Atendimento online em configuração',false);const p=document.createElement('p');p.className='cfgm';p.textContent='O atendimento online está sendo configurado e ainda não recebe mensagens. Por enquanto, fale com o escritório pelo WhatsApp.';$('#fIni').before(p);$('#bIni').disabled=true;try{localStorage.removeItem(K)}catch(e){}}
+else if(ses&&ses.sid){abrirChat()}
 }
 </script>
 </body>
