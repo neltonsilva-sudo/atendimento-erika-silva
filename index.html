@@ -92,7 +92,7 @@ footer a{color:var(--plum)}
 <script>
 {
 /* Endereço da ponte (Google Apps Script). Fica vazio até o escritório configurar. */
-const PONTE='';
+const PONTE='https://script.google.com/macros/s/AKfycbwoaDtEe6LlOHp4oShCDe9wUJKW1qvyGBNouaNBLcf1LskvJnpU91DngYad_LdBXLXUfA/exec';
 const $=s=>document.querySelector(s),qs=new URLSearchParams(location.search),DEMO=qs.get('demo')==='1';
 const ORIG=(qs.get('o')||'link').slice(0,30),CHAVE=(qs.get('k')||'').slice(0,40);
 const K='esadv-atendimento';let ses=null;try{ses=JSON.parse(localStorage.getItem(K)||'null')}catch(e){}
@@ -113,7 +113,7 @@ function desenhar(){const c=$('#chat');c.replaceChildren(...msgs.map(bolha));if(
  window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'})}
 function estado(t,on){$('#st').textContent=t;$('#dot').classList.toggle('off',!on)}
 async function ler(){clearTimeout(timer);if(!ses)return;
- try{const j=await api(null,{acao:'ler',sid:ses.sid,desde:n});if(j.msgs&&j.msgs.length){msgs.push(...j.msgs);n=j.n;ultimoMov=Date.now();if(j.msgs.some(m=>m.de==='esc'))esperando=0;desenhar()}
+ try{const j=await api(null,{acao:'ler',conversa:ses.sid,desde:n});if(j.msgs&&j.msgs.length){msgs.push(...j.msgs);n=j.n;ultimoMov=Date.now();if(j.msgs.some(m=>m.de==='esc'))esperando=0;desenhar()}
   $('#sCh').textContent='';
   if(esperando&&Date.now()-esperando>120000){esperando=0;msgs.push({de:'sis',t:'A equipe está ocupada agora. Sua mensagem ficou registrada e respondemos assim que possível, por aqui e pelo seu WhatsApp.'});desenhar()}}
  catch(e){$('#sCh').textContent=e.message==='conversa'?'Esta conversa foi encerrada. Recarregue a página para começar outra.':'Sem conexão no momento. Tentando de novo…';if(e.message==='conversa'){try{localStorage.removeItem(K)}catch(x){}return}}
