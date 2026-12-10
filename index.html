@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Atendimento online · Érika Silva Advocacia</title>
+<meta name="description" content="Atendimento online do escritório Érika Silva Advocacia Feminina: fale com a assistente virtual, conte o seu caso e envie seus documentos.">
+<meta name="theme-color" content="#5b1f5f">
+<link rel="icon" href="logo-icone.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Spectral:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: acolhedora, discreta, de escritório que respeita a cliente
+   IDEA: a conversa como um bilhete do escritório — papel claro, timbre ameixa e ouro
+   PICTURE: a própria conversa, com a foto da assistente no topo
+   COLOUR and TYPE: ameixa #5b1f5f dominante, ouro #a07410 de acento, papel #faf8fb; Spectral nos títulos, Instrument Sans no texto
+   LAYOUT: uma coluna de até 560px, cabeçalho fixo, campo de mensagem preso embaixo */
+:root{color-scheme:light dark;--bg:light-dark(#f6f1f6,#140c16);--paper:light-dark(#ffffff,#1d1320);--ink:light-dark(#241226,#f3e9f4);--mute:light-dark(#6d5a70,#b9a6bc);--plum:light-dark(#5b1f5f,#d398da);--plumd:#4a174e;--gold:light-dark(#a07410,#e3bb52);--line:light-dark(#e6dbe7,#34243a);--me:light-dark(#5b1f5f,#6d2c72);--ok:light-dark(#1f7a4d,#5fd39a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+.app{max-width:560px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;background:var(--paper);box-shadow:0 0 0 1px var(--line)}
+header{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:12px;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;background:#5b1f5f;color:#fff;border-bottom:3px solid #c9a24a}
+header img.lg{height:38px;width:auto;filter:brightness(0) invert(1)}
+.hd{flex:1}.hd b{display:block;font:600 17px/1.2 Spectral,serif;letter-spacing:.01em}.hd small{display:flex;align-items:center;gap:6px;font-size:13px;opacity:.9}
+.dot{width:8px;height:8px;border-radius:50%;background:#7be3a8;box-shadow:0 0 0 3px rgba(123,227,168,.25)}.dot.off{background:#e3bb52;box-shadow:none}
+main{flex:1;display:flex;flex-direction:column}
+.intro{padding:22px 18px 8px}
+.ag{display:flex;gap:14px;align-items:center}.ag img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid var(--gold)}
+h1{font:600 clamp(24px,6vw,30px)/1.1 Spectral,serif;margin:0;color:var(--plum);text-wrap:balance}
+.intro p{margin:10px 0 0;color:var(--mute)}
+form.ini{padding:8px 18px 22px;display:flex;flex-direction:column;gap:12px}
+label{display:flex;flex-direction:column;gap:5px;font-weight:600;font-size:14px}
+input,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:46px}
+textarea{resize:vertical;min-height:92px}
+input:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid color-mix(in srgb,var(--gold) 70%,transparent);outline-offset:2px}
+.aceite{flex-direction:row;align-items:flex-start;gap:10px;font-weight:400;font-size:13.5px;color:var(--mute);line-height:1.45}.aceite input{min-height:0;width:22px;height:22px;margin:1px 0 0;accent-color:#5b1f5f;flex:none}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;min-height:46px;padding:10px 18px;font-weight:700}
+.pri{background:#5b1f5f;color:#fff}.pri:disabled{opacity:.55;cursor:default}
+.aviso{margin:0 18px 18px;padding:12px 14px;border-radius:12px;background:color-mix(in srgb,var(--gold) 12%,transparent);border:1px solid color-mix(in srgb,var(--gold) 40%,transparent);font-size:13.5px}
+.aviso b{color:var(--gold)}
+.chat{flex:1;padding:16px 14px 8px;display:flex;flex-direction:column;gap:8px}
+.m{max-width:85%;padding:9px 13px 7px;border-radius:16px;white-space:pre-wrap;overflow-wrap:anywhere;box-shadow:0 1px 1px rgba(0,0,0,.06)}
+.m small{display:block;font-size:11.5px;opacity:.7;margin-top:3px;text-align:right}
+.m.esc{align-self:flex-start;background:var(--bg);border:1px solid var(--line);border-top-left-radius:4px}
+.m.esc .who{display:block;font-size:12px;font-weight:700;color:var(--plum);margin-bottom:2px}
+.m.cli{align-self:flex-end;background:var(--me);color:#fff;border-top-right-radius:4px}
+.m.sis{align-self:center;max-width:94%;background:transparent;box-shadow:none;color:var(--mute);font-size:13px;text-align:center;padding:4px}
+.dg{align-self:flex-start;display:flex;gap:4px;padding:12px 14px;border-radius:16px;background:var(--bg);border:1px solid var(--line)}
+.dg i{width:7px;height:7px;border-radius:50%;background:var(--mute);animation:b 1.2s infinite}.dg i:nth-child(2){animation-delay:.15s}.dg i:nth-child(3){animation-delay:.3s}
+@keyframes b{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-4px);opacity:1}}
+.bar{position:sticky;bottom:0;display:flex;gap:8px;align-items:flex-end;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--paper);border-top:1px solid var(--line)}
+.bar textarea{flex:1;min-height:46px;max-height:140px;resize:none;border-radius:22px;padding:11px 16px}
+.ic{width:46px;height:46px;min-height:0;padding:0;border-radius:50%;display:grid;place-items:center;flex:none}
+.ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.clip{background:var(--bg);color:var(--plum);border:1px solid var(--line)}
+.status{font-size:12.5px;color:var(--mute);text-align:center;padding:0 12px 6px}
+.status:empty{display:none}
+footer{padding:14px 18px 18px;font-size:12px;color:var(--mute);border-top:1px solid var(--line)}
+footer a{color:var(--plum)}
+@media(prefers-reduced-motion:reduce){.dg i{animation:none}}
+</style>
+</head>
+<body>
+<div class="app">
+ <header><img class="lg" src="logo.png" alt="Érika Silva Advocacia Feminina"><div class="hd"><b>Atendimento online</b><small><span class="dot" id="dot"></span><span id="st">Clara, assistente virtual do escritório</span></small></div></header>
+ <main id="main">
+  <section id="tela1">
+   <div class="intro"><div class="ag"><img src="clara.jpg" alt="Clara, assistente virtual"><div><h1>Olá! Sou a Clara.</h1></div></div>
+    <p>Sou a assistente virtual do escritório da Dra. Érika Silva. Vou entender o seu caso, pedir os documentos e marcar a sua conversa com a advogada.</p></div>
+   <form class="ini" id="fIni" novalidate>
+    <label>Seu nome<input id="iNome" autocomplete="name" required maxlength="80"></label>
+    <label>Seu WhatsApp<input id="iTel" type="tel" inputmode="tel" autocomplete="tel" placeholder="(31) 9 0000-0000" maxlength="30"></label>
+    <label>Conte em poucas palavras o que aconteceu<textarea id="iTx" required maxlength="2000" placeholder="Ex.: fui demitida sem receber as verbas da rescisão"></textarea></label>
+    <label class="aceite"><input type="checkbox" id="iOk"> <span>Entendo que estou falando com uma assistente virtual, que isto ainda não é uma consulta jurídica e autorizo o escritório a usar estes dados só para o meu atendimento (LGPD).</span></label>
+    <button class="pri" id="bIni">Começar atendimento</button>
+    <p class="status" id="sIni" role="status"></p>
+   </form>
+   <p class="aviso"><b>Atenção a golpes:</b> o escritório nunca pede PIX, depósito ou “taxa” para liberar valores de processo. Na dúvida, fale com a Dra. Érika.</p>
+  </section>
+  <section id="tela2" hidden style="display:flex;flex-direction:column;flex:1">
+   <div class="chat" id="chat" aria-live="polite"></div>
+   <p class="status" id="sCh" role="status"></p>
+   <form class="bar" id="fMsg"><input type="file" id="fArq" accept="image/*,application/pdf" multiple hidden><button type="button" class="ic clip" id="bArq" aria-label="Enviar foto ou documento"><svg viewBox="0 0 24 24"><path d="M21 12.5l-8.6 8.6a5 5 0 0 1-7.1-7.1l9.2-9.2a3.4 3.4 0 0 1 4.8 4.8l-9.2 9.2a1.7 1.7 0 0 1-2.4-2.4l8.5-8.5"/></svg></button><textarea id="tx" rows="1" maxlength="2000" placeholder="Escreva sua mensagem" aria-label="Mensagem"></textarea><button class="ic pri" id="bEnv" aria-label="Enviar"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
+  </section>
+ </main>
+ <footer>Érika Silva Advocacia Feminina · atendimento trabalhista e cível. Seus dados ficam guardados com o escritório e são usados só para o seu atendimento.</footer>
+</div>
+<script>
+{
+/* Endereço da ponte (Google Apps Script). Fica vazio até o escritório configurar. */
+const PONTE='';
+const $=s=>document.querySelector(s),qs=new URLSearchParams(location.search),DEMO=qs.get('demo')==='1';
+const ORIG=(qs.get('o')||'link').slice(0,30),CHAVE=(qs.get('k')||'').slice(0,40);
+const K='esadv-atendimento';let ses=null;try{ses=JSON.parse(localStorage.getItem(K)||'null')}catch(e){}
+let n=0,msgs=[],esperando=0,timer=0,ultimoMov=Date.now(),demoN=0;
+const hora=ts=>new Date(ts).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+function guardar(){try{localStorage.setItem(K,JSON.stringify(ses))}catch(e){}}
+async function api(corpo,get){if(DEMO)return demo(corpo,get);if(!PONTE)throw new Error('sem-ponte');
+ const r=get?await fetch(PONTE+'?'+new URLSearchParams(get)):await fetch(PONTE,{method:'POST',body:JSON.stringify(corpo)});
+ const j=await r.json();if(!j.ok)throw new Error(j.erro||'erro');return j}
+/* modo de demonstração: a página responde sozinha, sem ponte */
+const DM=[];function demo(c,g){if(c&&c.acao==='iniciar'){DM.push({de:'cli',t:c.texto,ts:Date.now()});setTimeout(()=>DM.push({de:'esc',ag:'Clara',t:`Obrigada, ${c.nome.split(' ')[0]}! Já registrei o seu caso. Isto é uma demonstração: no atendimento real, a Clara continua a conversa por aqui.`,ts:Date.now()}),2500);return {ok:true,sid:'demo0000000000000000',n:1}}
+ if(c&&c.acao==='enviar'){DM.push({de:'cli',t:c.texto,ts:Date.now()});return {ok:true,n:DM.length}}if(c&&c.acao==='arquivo'){DM.push({de:'cli',t:'Enviou o arquivo: '+c.nome,ts:Date.now()});return {ok:true,n:DM.length}}
+ return {ok:true,n:DM.length,msgs:DM.slice(+g.desde||0)}}
+function bolha(m){const d=document.createElement('div');d.className='m '+(m.de==='cli'?'cli':m.de==='sis'?'sis':'esc');
+ if(m.de==='esc'){const w=document.createElement('span');w.className='who';w.textContent=(m.ag||'Escritório')+(m.ag&&m.ag!=='Dra. Érika'?' · assistente virtual':'');d.append(w)}
+ d.append(document.createTextNode(m.t));if(m.de!=='sis'){const s=document.createElement('small');s.textContent=hora(m.ts);d.append(s)}return d}
+function desenhar(){const c=$('#chat');c.replaceChildren(...msgs.map(bolha));if(esperando){const g=document.createElement('div');g.className='dg';g.setAttribute('aria-label','Clara está escrevendo');g.innerHTML='<i></i><i></i><i></i>';c.append(g)}
+ window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'})}
+function estado(t,on){$('#st').textContent=t;$('#dot').classList.toggle('off',!on)}
+async function ler(){clearTimeout(timer);if(!ses)return;
+ try{const j=await api(null,{acao:'ler',sid:ses.sid,desde:n});if(j.msgs&&j.msgs.length){msgs.push(...j.msgs);n=j.n;ultimoMov=Date.now();if(j.msgs.some(m=>m.de==='esc'))esperando=0;desenhar()}
+  $('#sCh').textContent='';
+  if(esperando&&Date.now()-esperando>120000){esperando=0;msgs.push({de:'sis',t:'A equipe está ocupada agora. Sua mensagem ficou registrada e respondemos assim que possível, por aqui e pelo seu WhatsApp.'});desenhar()}}
+ catch(e){$('#sCh').textContent=e.message==='conversa'?'Esta conversa foi encerrada. Recarregue a página para começar outra.':'Sem conexão no momento. Tentando de novo…';if(e.message==='conversa'){try{localStorage.removeItem(K)}catch(x){}return}}
+ const parado=Date.now()-ultimoMov;timer=setTimeout(ler,document.hidden?30000:parado>900000?30000:esperando?4000:8000)}
+function abrirChat(){$('#tela1').hidden=true;$('#tela2').hidden=false;estado('Clara, assistente virtual · online',true);ler()}
+$('#fIni').onsubmit=async e=>{e.preventDefault();const nome=$('#iNome').value.trim(),tx=$('#iTx').value.trim(),s=$('#sIni');
+ if(!nome||!tx){s.textContent='Preencha o seu nome e conte o que aconteceu.';return}if(!$('#iOk').checked){s.textContent='Para continuar, marque a autorização de uso dos dados.';return}
+ if(!PONTE&&!DEMO){s.textContent='O atendimento online está sendo configurado. Por enquanto, fale com o escritório pelo WhatsApp.';return}
+ $('#bIni').disabled=true;s.textContent='Abrindo o seu atendimento…';
+ try{const j=await api({acao:'iniciar',nome,tel:$('#iTel').value.trim(),texto:tx,aceite:true,origem:ORIG,chave:CHAVE});ses={sid:j.sid,nome};guardar();esperando=Date.now();abrirChat()}
+ catch(err){s.textContent=err.message==='devagar'?'Muitos atendimentos ao mesmo tempo. Tente de novo em alguns minutos.':'Não consegui abrir o atendimento. Verifique a internet e tente de novo.';$('#bIni').disabled=false}};
+$('#fMsg').onsubmit=async e=>{e.preventDefault();const t=$('#tx').value.trim();if(!t)return;$('#tx').value='';$('#tx').style.height='';
+ msgs.push({de:'cli',t,ts:Date.now()});n++;esperando=Date.now();desenhar();
+ try{await api({acao:'enviar',sid:ses.sid,texto:t});ultimoMov=Date.now();ler()}catch(err){msgs.push({de:'sis',t:'Não consegui enviar. Verifique a internet e tente de novo.'});n--;desenhar()}};
+$('#tx').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!matchMedia('(pointer:coarse)').matches){e.preventDefault();$('#fMsg').requestSubmit()}});
+$('#tx').addEventListener('input',e=>{const t=e.target;t.style.height='';t.style.height=Math.min(140,t.scrollHeight)+'px'});
+$('#bArq').onclick=()=>$('#fArq').click();
+/* fotos grandes são reduzidas antes de enviar, para chegar rápido */
+function reduzir(f){return new Promise(res=>{if(!/^image\/(jpeg|png|webp)$/.test(f.type)||f.size<1.5e6)return res(f);const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const k=Math.min(1,2000/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>res(b?new File([b],f.name.replace(/\.\w+$/,'')+'.jpg',{type:'image/jpeg'}):f),'image/jpeg',.85)};im.onerror=()=>res(f);im.src=u})}
+const b64=f=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(',')[1]);r.onerror=rej;r.readAsDataURL(f)});
+$('#fArq').onchange=async e=>{const fs=[...e.target.files];e.target.value='';for(const f0 of fs){const s=$('#sCh');
+ if(!/^(image\/|application\/pdf)/.test(f0.type)){s.textContent=f0.name+': envie foto ou PDF.';continue}
+ s.textContent='Enviando '+f0.name+'…';const f=await reduzir(f0);if(f.size>8*1048576){s.textContent=f0.name+' é maior que 8 MB. Tente uma foto menor.';continue}
+ try{await api({acao:'arquivo',sid:ses.sid,nome:f.name,mime:f.type,b64:await b64(f)});s.textContent='';msgs.push({de:'cli',t:'Enviou o arquivo: '+f.name,ts:Date.now()});n++;esperando=Date.now();desenhar()}
+ catch(err){s.textContent='Não consegui enviar '+f0.name+'. Tente de novo.'}}};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ses)ler()});
+if(ses&&ses.sid){abrirChat()}
+}
+</script>
+</body>
+</html>
