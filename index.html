@@ -59,6 +59,7 @@ button{font:inherit;cursor:pointer;border:0;border-radius:12px;min-height:46px;p
 .status:empty{display:none}
 #tela2:not([hidden]){display:flex;flex-direction:column;flex:1}[hidden]{display:none!important}
 .cfgm{margin:0 18px 14px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);font-size:14px}
+p.volta{margin:0 0 4px;font-size:15px;line-height:1.5}
 footer{padding:14px 18px 18px;font-size:12px;color:var(--mute);border-top:1px solid var(--line)}
 footer a{color:var(--plum)}
 @media(prefers-reduced-motion:reduce){.dg i{animation:none}}
@@ -141,7 +142,23 @@ $('#fArq').onchange=async e=>{const fs=[...e.target.files];e.target.value='';for
  catch(err){s.textContent='Não consegui enviar '+f0.name+'. Tente de novo.'}}};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ses)ler()});
 if(!PONTE&&!DEMO){estado('Atendimento online em configuração',false);const p=document.createElement('p');p.className='cfgm';p.textContent='O atendimento online está sendo configurado e ainda não recebe mensagens. Por enquanto, fale com o escritório pelo WhatsApp.';$('#fIni').before(p);$('#bIni').disabled=true;try{localStorage.removeItem(K)}catch(e){}}
-else if(ses&&ses.sid){abrirChat()}
+else{
+ /* volta pelo link que o escritório mandou no WhatsApp (?c=código da conversa) */
+ const volta=(qs.get('c')||'').toLowerCase();
+ if(/^[a-z0-9]{20}$/.test(volta)&&!DEMO&&!(ses&&ses.sid===volta)){
+  const f=document.createElement('form');f.className='ini';f.id='fVolta';f.noValidate=true;
+  f.innerHTML='<p class="volta"><b>Que bom ter você de volta!</b><br>Para continuar o seu atendimento, confirme o seu primeiro nome.</p><label>Seu primeiro nome<input id="vNome" autocomplete="given-name" required maxlength="40"></label><button class="pri" id="bVolta">Continuar atendimento</button><p class="status" id="sVolta" role="status"></p><p class="small"><a href="#" id="vNovo">Não é você? Começar um novo atendimento</a></p>';
+  $('#fIni').before(f);$('#fIni').hidden=true;
+  const tira=()=>{try{history.replaceState(null,'',location.pathname+location.search.replace(/([?&])c=[^&]*&?/,'$1').replace(/[?&]$/,''))}catch(e){}};
+  $('#vNovo').onclick=e=>{e.preventDefault();f.remove();$('#fIni').hidden=false;tira()};
+  f.onsubmit=async e=>{e.preventDefault();const nm=$('#vNome').value.trim(),st=$('#sVolta');if(!nm){$('#vNome').focus();return}
+   $('#bVolta').disabled=true;st.textContent='Abrindo o seu atendimento…';
+   try{const j=await api(null,{acao:'retomar',conversa:volta,nome:nm});
+    if(j&&j.ok){ses={sid:volta,nome:j.nome};guardar();n=0;msgs=[];tira();f.remove();$('#fIni').hidden=false;abrirChat();return}
+    st.textContent='Não consegui abrir agora. Tente de novo.'}
+   catch(err){const m=err&&err.message;st.textContent=m==='nome'?'O nome não confere com este atendimento. Confira e tente de novo.':m==='devagar'?'Muitas tentativas. Aguarde alguns minutos e tente de novo.':m==='conversa'?'Não encontrei este atendimento. Você pode começar um novo.':'Não consegui abrir agora. Verifique a internet e tente de novo.'}
+   $('#bVolta').disabled=false}}
+ else if(ses&&ses.sid){if(volta)try{history.replaceState(null,'',location.pathname)}catch(e){}abrirChat()}}
 }
 </script>
 </body>
