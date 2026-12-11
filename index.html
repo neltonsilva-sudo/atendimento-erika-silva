@@ -117,7 +117,7 @@ async function ler(){clearTimeout(timer);if(!ses)return;
   $('#sCh').textContent='';
   if(esperando&&Date.now()-esperando>120000){esperando=0;msgs.push({de:'sis',t:'A equipe está ocupada agora. Sua mensagem ficou registrada e respondemos assim que possível, por aqui e pelo seu WhatsApp.'});desenhar()}}
  catch(e){$('#sCh').textContent=e.message==='conversa'?'Esta conversa foi encerrada. Recarregue a página para começar outra.':'Sem conexão no momento. Tentando de novo…';if(e.message==='conversa'){try{localStorage.removeItem(K)}catch(x){}return}}
- const parado=Date.now()-ultimoMov;timer=setTimeout(ler,document.hidden?30000:parado>900000?30000:esperando?4000:8000)}
+ const parado=Date.now()-ultimoMov;timer=setTimeout(ler,document.hidden?30000:parado>900000?30000:esperando?2000:5000)}
 function abrirChat(){$('#tela1').hidden=true;$('#tela2').hidden=false;estado('Clara, assistente virtual · online',true);ler()}
 $('#fIni').onsubmit=async e=>{e.preventDefault();const nome=$('#iNome').value.trim(),tx=$('#iTx').value.trim(),s=$('#sIni');
  if(!nome||!tx){s.textContent='Preencha o seu nome e conte o que aconteceu.';return}if(!$('#iOk').checked){s.textContent='Para continuar, marque a autorização de uso dos dados.';return}
